@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **Project Moved:** This repository has been archived and superseded by **[akiffurkan/SN6140Fixup](https://github.com/akiffurkan/SN6140Fixup)**, which specifically implements the XE-HPFIX (IOHDACodecDevice::executeVerb) hook for the internal Synaptics/Conexant SN6140 (14F1:1F87) audio codec on Huawei MateBook D16 (macOS Sequoia & Tahoe) without modifying WhateverXe.kext.
+>
+> 👉 **New Repository:** https://github.com/akiffurkan/SN6140Fixup
+
+---
 # nullmoth-nvidia-audio (`NMHDA.kext`)
 
 **Universal HDMI & DisplayPort Audio + Native Volume & Mute Control for NVIDIA RTX GPUs on macOS Sequoia (15) & Tahoe (26)**
@@ -14,12 +20,12 @@ While the NullMoth NVIDIA driver enables full Metal acceleration and display out
 
 **`nullmoth-nvidia-audio` (`NMHDA.kext`)** is an enhanced Lilu plugin that:
 1. Enables **all 4 HDMI/DisplayPort audio outputs simultaneously** (`fb0..fb3`).
-2. Brings **native macOS volume slider & keyboard mute/volume controls** directly to HDMI and DisplayPort monitors—without requiring third-party virtual audio apps (such as MonitorControl, EqMac, or SoundSource).
+2. Brings **native macOS volume slider & keyboard mute/volume controls** directly to HDMI and DisplayPort monitorsâ€”without requiring third-party virtual audio apps (such as MonitorControl, EqMac, or SoundSource).
 3. Works alongside onboard motherboard audio (`AppleALC.kext` + `alcid=...`) without conflict.
 
 ---
 
-## ⚠️ Prerequisites (Important for macOS 26 Tahoe!)
+## âš ï¸ Prerequisites (Important for macOS 26 Tahoe!)
 
 1. **[NullMoth / nvidia-macos-driver](https://github.com/nullmoth/nvidia-macos-driver)** installed and active.
 2. **[Lilu.kext](https://github.com/acidanthera/Lilu/releases)** loaded in OpenCore (`EFI/OC/Kexts/`).
@@ -83,7 +89,7 @@ bash ./build.sh
 
 ## Credits
 
-- **[NullMoth / nvidia-macos-driver](https://github.com/nullmoth/nvidia-macos-driver)** — Original NVIDIA macOS driver & initial `NMHDA` PCI table patcher concept
-- **[Acidanthera / Lilu](https://github.com/acidanthera/Lilu)** — Kernel patching framework
-- **[Mirone / MyKextInstaller](https://github.com/Mirone/MyKextInstaller/releases)** — Restoring `AppleHDA.kext` on macOS 26 Tahoe
-- **emirercan3459 & Antigravity AI** — Reverse engineering `AppleHDA` / `AppleHDAController` GK10X multi-port EDID handshake and native virtual MCCS PCM volume/mute controls
+- **[NullMoth / nvidia-macos-driver](https://github.com/nullmoth/nvidia-macos-driver)** â€” Original NVIDIA macOS driver & initial `NMHDA` PCI table patcher concept
+- **[Acidanthera / Lilu](https://github.com/acidanthera/Lilu)** â€” Kernel patching framework
+- **[Mirone / MyKextInstaller](https://github.com/Mirone/MyKextInstaller/releases)** â€” Restoring `AppleHDA.kext` on macOS 26 Tahoe
+- **emirercan3459 & Antigravity AI** â€” Reverse engineering `AppleHDA` / `AppleHDAController` GK10X multi-port EDID handshake and native virtual MCCS PCM volume/mute controls

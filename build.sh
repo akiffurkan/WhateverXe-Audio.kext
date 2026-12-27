@@ -17,29 +17,29 @@ if [ ! -d "$MKSDK" ]; then
     MKSDK="$HERE/MacKernelSDK"
 fi
 
-rm -rf "$OUT/NMHDA.kext"
-mkdir -p "$OUT/NMHDA.kext/Contents/MacOS"
+rm -rf "$OUT/WhateverXeAudio.kext"
+mkdir -p "$OUT/WhateverXeAudio.kext/Contents/MacOS"
 
 FLAGS=(-arch x86_64 -mmacosx-version-min=15.0 -fapple-kext -mkernel -nostdinc
        -I"$MKSDK/Headers" -I"$LILU" -I"$LILU/Headers"
-       -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT -DPRODUCT_NAME=NMHDA -DMODULE_VERSION=1.1.0
+       -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT -DPRODUCT_NAME=WhateverXeAudio -DMODULE_VERSION=1.0.0
        -std=c++17 -fno-rtti -fno-exceptions -fno-builtin -fno-common -O2 -Wall -Wno-unused-parameter -g0)
 
-echo "Compiling nmhda.cpp..."
-xcrun clang++ "${FLAGS[@]}" -c "$HERE/src/nmhda.cpp" -o "$OUT/nmhda.o"
+echo "Compiling wxea.cpp..."
+xcrun clang++ "${FLAGS[@]}" -c "$HERE/src/wxea.cpp" -o "$OUT/wxea.o"
 
 echo "Compiling plugin_start.cpp..."
 xcrun clang++ "${FLAGS[@]}" -c "$LILU/Library/plugin_start.cpp" -o "$OUT/plugin_start.o"
 
-echo "Linking NMHDA.kext binary..."
+echo "Linking WhateverXeAudio.kext binary..."
 xcrun clang++ -arch x86_64 -mmacosx-version-min=15.0 -fapple-kext -nostdlib -Xlinker -kext \
   -L"$MKSDK/Library/universal" -lkmodc++ -lkmod \
-  "$OUT/nmhda.o" "$OUT/plugin_start.o" -o "$OUT/NMHDA.kext/Contents/MacOS/NMHDA"
+  "$OUT/wxea.o" "$OUT/plugin_start.o" -o "$OUT/WhateverXeAudio.kext/Contents/MacOS/WhateverXeAudio"
 
-cp "$HERE/src/Info.plist" "$OUT/NMHDA.kext/Contents/Info.plist"
-rm -f "$OUT/nmhda.o" "$OUT/plugin_start.o"
+cp "$HERE/src/Info.plist" "$OUT/WhateverXeAudio.kext/Contents/Info.plist"
+rm -f "$OUT/wxea.o" "$OUT/plugin_start.o"
 
-(cd "$OUT" && rm -f NMHDA-v1.1.0-macOS-Sequoia-Tahoe.zip && zip -rq NMHDA-v1.1.0-macOS-Sequoia-Tahoe.zip NMHDA.kext)
+(cd "$OUT" && rm -f WhateverXeAudio-v1.0.0-macOS-Sequoia-Tahoe.zip && zip -rq WhateverXeAudio-v1.0.0-macOS-Sequoia-Tahoe.zip WhateverXeAudio.kext)
 
-echo "NMHDA.kext successfully built at: $OUT/NMHDA.kext"
-shasum -a 256 "$OUT/NMHDA.kext/Contents/MacOS/NMHDA"
+echo "WhateverXeAudio.kext successfully built at: $OUT/WhateverXeAudio.kext"
+shasum -a 256 "$OUT/WhateverXeAudio.kext/Contents/MacOS/WhateverXeAudio"

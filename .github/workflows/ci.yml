@@ -1,0 +1,47 @@
+name: Build WhateverXeAudio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build WhateverXeAudio.kext
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: acidanthera/MacKernelSDK
+          ref: 05094e5e88cec7caedbfb35e8449ed0db94bf95b
+          path: MacKernelSDK
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: acidanthera/Lilu
+          ref: 1.7.2
+          path: Lilu
+          persist-credentials: false
+
+      - name: Build kext
+        env:
+          LILU_DIR: ${{ github.workspace }}/Lilu/Lilu
+          MAC_KERNEL_SDK_DIR: ${{ github.workspace }}/MacKernelSDK
+        run: bash ./build.sh
+
+      - name: Upload WhateverXeAudio artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WhateverXeAudio-kext
+          path: Release/WhateverXeAudio-v1.0.0-macOS-Sequoia-Tahoe.zip
+          if-no-files-found: error
